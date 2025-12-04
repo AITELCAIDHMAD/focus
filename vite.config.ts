@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 import zip from 'vite-plugin-zip-pack';
-import manifest from './manifest.config.js';
+import manifest from './manifest.config';
 import { name, version } from './package.json';
 
 export default defineConfig({
@@ -24,4 +24,12 @@ export default defineConfig({
       ],
     },
   },
+  build: {
+    rollupOptions: {
+      input: {
+        popup: "src/popup/index.html",
+        reactPage: "src/react-page/index.html"
+      }
+    }
+  }
 })
