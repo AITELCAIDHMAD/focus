@@ -5,6 +5,9 @@ export default defineManifest({
   name: 'Focus: Block Distractions',
   version: '1.20',
   description: 'Block distractions and focus on your goals.',
+  "chrome_url_overrides": {
+    "newtab": "react-page/theme.html"
+  },
   action: {
     default_popup: 'src/popup/index.html',
     default_title: 'Focus: Block Distractions',
@@ -23,10 +26,5 @@ export default defineManifest({
   content_security_policy: {
     extension_pages: "script-src 'self'; object-src 'self'"
   },
-  web_accessible_resources: [
-    {
-      resources: ["react-page/index.html"],
-      matches: ["<all_urls>"]
-    }
-  ]
+
 })

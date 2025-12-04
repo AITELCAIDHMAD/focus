@@ -28,7 +28,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         popup: "src/popup/index.html",
-        reactPage: "src/react-page/index.html"
+        reactPage: "src/react-page/index.html",
+        theme: "src/theme-page/index.html"
       }
     }
   }
