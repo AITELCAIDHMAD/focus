@@ -94,10 +94,10 @@ export default function WhiteBoard() {
 
     return (
         <div className="px-4">
-            <div className="mb-6 flex justify-center">
+            <div className="relative mb-6 flex justify-center">
                 <button
                     onClick={addSticker}
-                    className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white border-none rounded-xl cursor-pointer font-semibold hover:from-purple-600 hover:to-pink-600 transition-all shadow-lg hover:shadow-xl flex items-center gap-2"
+                    className="absolute top-10 z-10 right-4 px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white border-none rounded-xl cursor-pointer font-semibold hover:from-purple-600 hover:to-pink-600 transition-all shadow-lg hover:shadow-xl flex items-center gap-2"
                 >
                     <PlusOutlined className="text-lg" />
                     Add Sticker

@@ -1,11 +1,7 @@
 import { DeleteOutlined, HolderOutlined, PlusCircleOutlined } from "@ant-design/icons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const STORAGE_KEY = 'focus-board-columns';
-const BANNER_DISMISSED_KEY = 'focus-bookmark-banner-dismissed';
-const ACTIVE_TAB_KEY = 'focus-active-tab';
-
-
 
 interface Task {
     id: number;
@@ -28,7 +24,25 @@ export default function TodoList() {
         { id: 'done', title: 'Done', tasks: [], color: 'from-green-500 to-green-500' },
     ]);
     const [draggedTask, setDraggedTask] = useState<{ task: Task; fromColumnId: string } | null>(null);
-    const [showBanner, setShowBanner] = useState(false);
+
+    // Load columns from localStorage
+    useEffect(() => {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                setColumns(JSON.parse(saved));
+            } catch (e) {
+                console.error('Failed to load columns:', e);
+            }
+        }
+    }, []);
+
+    // Save columns to localStorage
+    useEffect(() => {
+        if (columns.some(col => col.tasks.length > 0)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(columns));
+        }
+    }, [columns]);
 
     const handleKeyPress = (e: React.KeyboardEvent) => {
         if (e.key === 'Enter') {
@@ -39,7 +53,7 @@ export default function TodoList() {
     const addTask = () => {
         if (inputValue.trim()) {
             const newTask: Task = { id: Date.now(), text: inputValue };
-            setColumns(columns.map(col =>
+            setColumns(prevColumns => prevColumns.map(col =>
                 col.id === 'todo' ? { ...col, tasks: [...col.tasks, newTask] } : col
             ));
             setInputValue('');
@@ -47,7 +61,7 @@ export default function TodoList() {
     };
 
     const deleteTask = (taskId: number, columnId: string) => {
-        setColumns(columns.map(col =>
+        setColumns(prevColumns => prevColumns.map(col =>
             col.id === columnId ? { ...col, tasks: col.tasks.filter(t => t.id !== taskId) } : col
         ));
     };
@@ -63,7 +77,7 @@ export default function TodoList() {
     const handleDrop = (toColumnId: string) => {
         if (!draggedTask) return;
 
-        setColumns(columns.map(col => {
+        setColumns(prevColumns => prevColumns.map(col => {
             if (col.id === draggedTask.fromColumnId) {
                 return { ...col, tasks: col.tasks.filter(t => t.id !== draggedTask.task.id) };
             }
@@ -76,14 +90,6 @@ export default function TodoList() {
         setDraggedTask(null);
     };
 
-    const dismissBanner = () => {
-        setShowBanner(false);
-        localStorage.setItem(BANNER_DISMISSED_KEY, 'true');
-    };
-
-    const openBookmarksSettings = () => {
-        chrome.tabs.create({ url: 'chrome://settings/?search=show+bookmarks+bar' });
-    }
     return (
         <>
             <div className="mb-8 flex justify-center px-4">
