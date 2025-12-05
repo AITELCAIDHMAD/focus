@@ -92,13 +92,49 @@ const SettingsPage: React.FC = () => {
         }
     };
 
+    // Open bookmarks bar settings
+    const openBookmarksSettings = () => {
+        chrome.tabs.create({ url: 'chrome://settings/?search=show+bookmarks+bar' });
+    };
+
+    const goToExtension = () => {
+        const extensionId = chrome.runtime.id;
+        chrome.tabs.create({ url: `chrome://extensions/?id=${extensionId}` });
+    };
+
     return (
         <div className="bg-gray-50 min-h-screen">
             <div className="max-w-4xl mx-auto py-8 px-4">
-                {/* Header */}
+
+
+                {/* Bookmarks Bar Setting */}
                 <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2">Focus: Block Distractions</h1>
-                    <p className="text-gray-600">Manage your blocking preferences and exceptions</p>
+                    <h2 className="text-xl font-semibold text-gray-900 mb-4">Browser Settings</h2>
+                    <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                        <div>
+                            <h3 className="font-medium text-gray-900">Show Bookmarks Bar</h3>
+                            <p className="text-sm text-gray-600">Always display the bookmarks bar at the top of your browser</p>
+                        </div>
+                        <button
+                            onClick={openBookmarksSettings}
+                            className="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                        >
+                            Configure
+                        </button>
+                    </div>
+
+                    <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition">
+                        <div>
+                            <h3 className="font-medium text-gray-900">Enable TODO List & White Board</h3>
+                            <p className="text-sm text-gray-600"> You need to disable and enable the extension, and click Keep it button to enable the TODO List & White Board</p>
+                        </div>
+                        <button
+                            onClick={goToExtension}
+                            className="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                        >
+                            Configure
+                        </button>
+                    </div>
                 </div>
 
                 {/* Category Toggles */}

@@ -1,0 +1,46 @@
+{
+    "adult": [
+        "pornhub.com",
+        "xvideos.com",
+        "xnxx.com",
+        "xhamster.com",
+        "redtube.com",
+        "youporn.com",
+        "tube8.com",
+        "spankbang.com",
+        "onlyfans.com",
+        "chaturbate.com"
+    ],
+    "social_media": [
+        "facebook.com",
+        "instagram.com",
+        "twitter.com",
+        "x.com",
+        "tiktok.com",
+        "snapchat.com",
+        "reddit.com",
+        "pinterest.com",
+        "linkedin.com",
+        "tumblr.com"
+    ],
+    "entertainment": [
+        "youtube.com",
+        "twitch.tv",
+        "netflix.com",
+        "hulu.com",
+        "disneyplus.com",
+        "primevideo.com",
+        "hbomax.com"
+    ],
+    "news": [
+        "espn.com",
+        "cnn.com",
+        "bbc.com",
+        "buzzfeed.com",
+        "9gag.com",
+        "imgur.com",
+        "dailymail.co.uk",
+        "theguardian.com",
+        "nytimes.com"
+    ]
+}
